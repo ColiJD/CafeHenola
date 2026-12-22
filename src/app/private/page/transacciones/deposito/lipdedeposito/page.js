@@ -20,6 +20,7 @@ import {
 } from "@ant-design/icons";
 import ProtectedButton from "@/components/ProtectedButton";
 import { generarReporteLiquidacionesPDF } from "@/Doc/Reportes/FormatoLiquidacionDepositoDoc";
+import { exportLiquidacionDeposito } from "@/Doc/Documentos/liqDepositp";
 import Filtros from "@/components/Filtros";
 import useClientAndDesktop from "@/hook/useClientAndDesktop";
 import EstadisticasCards from "@/components/ReportesElement/DatosEstadisticos";

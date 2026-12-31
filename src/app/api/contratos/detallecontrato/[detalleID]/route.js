@@ -1,3 +1,4 @@
+import { redondearDosDecimales } from "@/lib/calculoCafe";
 import prisma from "@/lib/prisma";
 import { checkRole } from "@/lib/checkRole";
 
@@ -302,7 +303,9 @@ export async function PUT(request, { params }) {
       });
 
       // d) Validar si contrato queda liquidado
-      const nuevoTotalEntregado = totalEntregado + cantidadNueva;
+      const nuevoTotalEntregado = redondearDosDecimales(
+        totalEntregado + cantidadNueva,
+      );
       let estadoContrato = "Pendiente";
       if (nuevoTotalEntregado >= contratoCantidadQQ) {
         estadoContrato = "Liquidado";

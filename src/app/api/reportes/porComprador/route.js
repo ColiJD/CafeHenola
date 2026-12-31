@@ -1,3 +1,4 @@
+import { redondearDosDecimales } from "@/lib/calculoCafe";
 import prisma from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -64,7 +65,9 @@ export async function GET(req) {
           .filter((d) => d.movimiento !== "Anulado")
           .reduce((sum, d) => sum + Number(d.cantidadQQ || 0), 0);
 
-        const totalQQPorLiquidar = cantidadQQ - totalQQEntregado;
+        const totalQQPorLiquidar = redondearDosDecimales(
+          cantidadQQ - totalQQEntregado,
+        );
 
         return {
           id: s.salidaID,
@@ -213,7 +216,9 @@ export async function GET(req) {
         );
 
         const cantidadContrato = Number(c.contratoCantidadQQ) || 0;
-        const totalQQPorLiquidar = cantidadContrato - totalQQEntregado;
+        const totalQQPorLiquidar = redondearDosDecimales(
+          cantidadContrato - totalQQEntregado,
+        );
 
         return {
           contratoID: c.contratoID,

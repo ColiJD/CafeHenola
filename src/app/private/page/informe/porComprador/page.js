@@ -1,5 +1,6 @@
 "use client";
 
+import { redondearDosDecimales } from "@/lib/calculoCafe";
 import { useState, useEffect } from "react";
 import {
   Table,
@@ -146,7 +147,9 @@ export default function MovimientosCompradorPage() {
           const totalQQ = detalles.reduce((sum, d) => sum + d.cantidadQQ, 0);
           const totalLps = detalles.reduce((sum, d) => sum + d.totalLps, 0);
           const cantidadContrato = Number(contrato.cantidadContrato) || 0;
-          const totalQQPorLiquidar = cantidadContrato - totalQQ;
+          const totalQQPorLiquidar = redondearDosDecimales(
+            cantidadContrato - totalQQ,
+          );
           const liquidado = totalQQPorLiquidar <= 0 ? "Sí" : "No";
 
           return {

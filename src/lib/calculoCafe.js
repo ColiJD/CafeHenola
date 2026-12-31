@@ -1,3 +1,8 @@
+// Las sumas en coma flotante dan 124.99999999999999 en vez de 125
+export function redondearDosDecimales(numero) {
+  return Math.round(numero * 100) / 100;
+}
+
 export function truncarDosDecimalesSinRedondear(numero) {
   const epsilon = 1e-10;
   return Math.floor((numero + epsilon) * 100) / 100;

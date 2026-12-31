@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { truncarDosDecimalesSinRedondear } from "@/lib/calculoCafe";
+import { truncarDosDecimalesSinRedondear, redondearDosDecimales } from "@/lib/calculoCafe";
 import { checkRole } from "@/lib/checkRole";
 
 export async function POST(request) {
@@ -87,7 +87,9 @@ export async function POST(request) {
         },
       });
 
-      const nuevoTotalEntregado = totalEntregado + Number(cantidadQQ);
+      const nuevoTotalEntregado = redondearDosDecimales(
+        totalEntregado + Number(cantidadQQ),
+      );
       let estadoContrato = "Pendiente";
 
       // b) Liquidar contrato si completado

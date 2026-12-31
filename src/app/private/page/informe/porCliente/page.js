@@ -1,5 +1,6 @@
 "use client";
 
+import { redondearDosDecimales } from "@/lib/calculoCafe";
 import { useState, useEffect } from "react";
 import {
   Table,
@@ -187,7 +188,9 @@ export default function MovimientosComprasPage() {
           ...c,
           liquidado:
             c.detalles.length > 0 &&
-            c.detalles.reduce((sum, d) => sum + d.cantidadQQ, 0) >=
+            redondearDosDecimales(
+              c.detalles.reduce((sum, d) => sum + d.cantidadQQ, 0),
+            ) >=
               c.cantidadContrato
               ? "Sí"
               : "No",
@@ -231,7 +234,7 @@ export default function MovimientosComprasPage() {
             totalQQLiquidado,
             totalLpsLiquidado,
             promedioPrecio,
-            liquidado: totalQQLiquidado >= (dep.cantidadQQ || 0) ? "Sí" : "No",
+            liquidado: redondearDosDecimales(totalQQLiquidado) >= (dep.cantidadQQ || 0) ? "Sí" : "No",
             detalles: detallesLiq,
           };
         }
